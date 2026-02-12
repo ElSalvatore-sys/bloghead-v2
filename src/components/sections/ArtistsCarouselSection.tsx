@@ -50,7 +50,7 @@ export default function ArtistsCarouselSection() {
     if (!scrollContainerRef.current) return
 
     const container = scrollContainerRef.current
-    const scrollAmount = 220 // Card width + gap
+    const scrollAmount = 240 // Card width + gap
 
     if (direction === 'left') {
       container.scrollBy({ left: -scrollAmount, behavior: 'smooth' })
@@ -62,7 +62,7 @@ export default function ArtistsCarouselSection() {
   }
 
   return (
-    <section className="relative py-24 px-4 overflow-hidden">
+    <section className="relative py-20 px-4 overflow-hidden">
       {/* Background Image - Grayscale */}
       <div className="absolute inset-0 z-0">
         <img
@@ -70,14 +70,14 @@ export default function ArtistsCarouselSection() {
           alt="Concert background"
           className="w-full h-full object-cover grayscale"
         />
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-black/65" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Title */}
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-10"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -89,7 +89,7 @@ export default function ArtistsCarouselSection() {
 
         {/* Upgrade Your Business Section */}
         <motion.div
-          className="max-w-lg mb-12"
+          className="max-w-lg mb-10"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -97,7 +97,7 @@ export default function ArtistsCarouselSection() {
           <h3 className="text-white text-xl md:text-2xl font-bold uppercase tracking-wide mb-4">
             Upgrade Your Business
           </h3>
-          <p className="text-white/70 text-sm md:text-base leading-relaxed mb-6">
+          <p className="text-white/75 text-sm md:text-base leading-relaxed mb-6">
             One of the most important challenges of each artist is not only to be an
             entrepreneur, but also be an influencer, content creator and others. We will help you
             achieve your goals.
@@ -105,7 +105,7 @@ export default function ArtistsCarouselSection() {
           <Link to="/artists">
             <Button
               variant="outline"
-              className="border-white text-white hover:bg-white/10 px-8 py-3"
+              className="border-2 border-white text-white hover:bg-white/10 px-10 py-3"
             >
               Find Out More
             </Button>
@@ -149,9 +149,9 @@ export default function ArtistsCarouselSection() {
                 transition={{ delay: index * 0.1 }}
               >
                 <Link to={`/artists/${artist.id}`} className="block group">
-                  <div className="relative w-[200px] h-[200px] rounded-lg overflow-hidden">
+                  <div className="relative w-[220px] h-[220px] rounded-lg overflow-hidden">
                     {/* Purple Accent Bar */}
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-[#610AD1] z-10" />
+                    <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#610AD1] z-10" />
 
                     {/* Artist Image */}
                     <img
@@ -161,11 +161,11 @@ export default function ArtistsCarouselSection() {
                     />
 
                     {/* Purple Overlay on Hover with Name + Description */}
-                    <div className="absolute inset-0 flex flex-col justify-end p-4 bg-[#610AD1]/0 group-hover:bg-[#610AD1]/80 transition-all duration-300">
+                    <div className="absolute inset-0 flex flex-col justify-end p-5 bg-[#610AD1]/0 group-hover:bg-[#610AD1]/85 transition-all duration-300">
                       <h4 className="text-white font-bold text-sm uppercase tracking-wide mb-2">
                         {artist.name}
                       </h4>
-                      <p className="text-white/80 text-xs leading-relaxed line-clamp-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <p className="text-white/85 text-xs leading-relaxed line-clamp-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         {artist.description}
                       </p>
                     </div>

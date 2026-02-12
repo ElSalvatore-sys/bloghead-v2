@@ -30,11 +30,11 @@ const userTypes = [
 
 export default function FeaturesSection() {
   return (
-    <section className="py-24 px-4 bg-[#171717]">
+    <section className="py-20 px-4 bg-[#171717]">
       <div className="max-w-7xl mx-auto">
         {/* Section Title */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -49,22 +49,22 @@ export default function FeaturesSection() {
           {userTypes.map((type, index) => (
             <motion.div
               key={type.title}
-              className="relative p-8 md:p-10 rounded-2xl overflow-hidden group"
-              style={{ background: 'rgba(35, 35, 35, 0.6)' }}
+              className="relative p-10 md:p-12 rounded-2xl overflow-hidden group"
+              style={{ background: 'rgba(40, 40, 40, 0.7)' }}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -5, boxShadow: '0 20px 40px rgba(97, 10, 209, 0.15)' }}
+              whileHover={{ y: -8, boxShadow: '0 20px 40px rgba(97, 10, 209, 0.2)' }}
             >
               {/* Gradient overlay on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#610AD1]/10 to-[#F92B02]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-br from-[#610AD1]/15 to-[#F92B02]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Content */}
               <div className="relative z-10">
                 {/* Icon */}
                 <div className="mb-6">
-                  <type.icon className="w-12 h-12 text-[#610AD1]" strokeWidth={1.5} />
+                  <type.icon className="w-14 h-14 text-[#610AD1]" strokeWidth={1.5} />
                 </div>
 
                 {/* Title */}
@@ -73,7 +73,7 @@ export default function FeaturesSection() {
                 </h3>
 
                 {/* Description */}
-                <p className="text-white/70 leading-relaxed">
+                <p className="text-white/75 leading-relaxed">
                   {type.description}
                 </p>
               </div>

@@ -12,20 +12,20 @@ export default function LandingNav() {
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <div className="font-display text-2xl text-white italic">BLOGHEAD</div>
+        {/* Logo - Increased size */}
+        <div className="font-display text-3xl text-white italic">BLOGHEAD</div>
 
-        {/* Auth Buttons */}
+        {/* Auth Buttons - Adjusted padding */}
         <div className="flex items-center gap-3">
           <button
             onClick={() => openModal('register')}
-            className="px-6 py-2 bg-[#610AD1] text-white rounded-full font-bold hover:bg-[#610AD1]/90 transition-colors uppercase text-sm tracking-wide"
+            className="px-8 py-3 bg-[#610AD1] text-white rounded-full font-bold hover:bg-[#610AD1]/90 transition-colors uppercase text-sm tracking-wide"
           >
             REGISTRIEREN
           </button>
           <button
             onClick={() => openModal('login')}
-            className="px-6 py-2 border border-white text-white rounded-full font-bold hover:bg-white/10 transition-colors uppercase text-sm tracking-wide"
+            className="px-8 py-3 border-2 border-white text-white rounded-full font-bold hover:bg-white/10 transition-colors uppercase text-sm tracking-wide"
           >
             SIGN IN
           </button>

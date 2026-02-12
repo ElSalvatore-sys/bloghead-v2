@@ -11,7 +11,7 @@ export default function HeroSection() {
           alt="Artist performing"
           className="w-full h-full object-cover grayscale"
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/50" />
       </div>
 
       {/* Content */}
@@ -21,27 +21,27 @@ export default function HeroSection() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        {/* BLOGHEAD in Hyperwave One script font */}
+        {/* BLOGHEAD in Hyperwave One script font - Increased max size */}
         <h1
-          className="font-display text-white mb-4 italic"
+          className="font-display text-white mb-6 italic"
           style={{
-            fontSize: 'clamp(60px, 12vw, 160px)',
-            textShadow: '0 0 40px rgba(255, 255, 255, 0.3)'
+            fontSize: 'clamp(60px, 12vw, 200px)',
+            textShadow: '0 0 60px rgba(255, 255, 255, 0.4)'
           }}
         >
           BLOGHEAD
         </h1>
 
-        {/* Tagline */}
+        {/* Tagline - Increased spacing */}
         <p
-          className="text-white text-2xl md:text-3xl mb-8 tracking-wider"
-          style={{ letterSpacing: '0.1em' }}
+          className="text-white text-2xl md:text-3xl mb-10 tracking-wider"
+          style={{ letterSpacing: '0.12em' }}
         >
           BACKSTAGE CONTROL, FRONTSTAGE CONNECTION
         </p>
 
-        {/* Subtitle */}
-        <p className="text-white/90 text-lg md:text-xl max-w-4xl mx-auto">
+        {/* Subtitle - Slightly increased opacity */}
+        <p className="text-white/95 text-lg md:text-xl max-w-4xl mx-auto leading-relaxed">
           Von der ersten Anfrage bis zum letzten Applaus: Bloghead bringt
           Eventbuero, Dienstleisternetzwerk, Artists und Community auf eine
           gemeinsame Plattform.

@@ -11,11 +11,11 @@ const eventImages = [
 
 export default function EventsSection() {
   return (
-    <section className="py-24 px-4 bg-[#171717]">
+    <section className="py-20 px-4 bg-[#171717]">
       <div className="max-w-7xl mx-auto">
         {/* Section Title */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -74,7 +74,7 @@ export default function EventsSection() {
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
               />
               {/* Purple accent bar */}
-              <div className="absolute bottom-0 left-0 right-0 h-2 bg-[#610AD1]" />
+              <div className="absolute bottom-0 left-0 right-0 h-2.5 bg-[#610AD1]" />
             </motion.div>
           </div>
 
@@ -93,7 +93,7 @@ export default function EventsSection() {
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
               />
               {/* Purple accent bar at top */}
-              <div className="absolute top-0 left-0 right-0 h-2 bg-[#610AD1]" />
+              <div className="absolute top-0 left-0 right-0 h-2.5 bg-[#610AD1]" />
               {/* Text overlay */}
               <div className="absolute inset-0 flex items-center justify-center bg-black/30">
                 <div className="text-center p-6">
@@ -137,7 +137,7 @@ export default function EventsSection() {
                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
               />
               {/* Purple accent bar */}
-              <div className="absolute bottom-0 left-0 right-0 h-2 bg-[#610AD1]" />
+              <div className="absolute bottom-0 left-0 right-0 h-2.5 bg-[#610AD1]" />
             </motion.div>
           </div>
         </div>
