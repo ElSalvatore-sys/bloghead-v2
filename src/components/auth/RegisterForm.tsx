@@ -19,10 +19,11 @@ const roles = [
     emoji: '🎵',
     title: 'Fan / Community',
     desc: 'Entdecke Künstler & unvergessliche Events',
-    gradient: 'from-blue-600/30 to-blue-800/30',
+    gradient: 'from-blue-600/40 to-blue-800/40',
     border: 'border-blue-500/50',
+    borderColor: 'border-l-blue-500',
     hoverBorder: 'hover:border-blue-400',
-    hoverShadow: 'hover:shadow-lg hover:shadow-blue-500/30',
+    hoverShadow: 'hover:shadow-xl hover:shadow-blue-500/40',
     selectedBorder: 'border-blue-400',
     selectedBg: 'bg-blue-500/20',
   },
@@ -31,10 +32,11 @@ const roles = [
     emoji: '🎤',
     title: 'Künstler',
     desc: 'Zeig dein Talent und werde gebucht',
-    gradient: 'from-purple-600/30 to-purple-800/30',
+    gradient: 'from-purple-600/40 to-purple-800/40',
     border: 'border-purple-500/50',
+    borderColor: 'border-l-purple-500',
     hoverBorder: 'hover:border-purple-400',
-    hoverShadow: 'hover:shadow-lg hover:shadow-purple-500/30',
+    hoverShadow: 'hover:shadow-xl hover:shadow-purple-500/40',
     selectedBorder: 'border-purple-400',
     selectedBg: 'bg-purple-500/20',
   },
@@ -43,10 +45,11 @@ const roles = [
     emoji: '🛠️',
     title: 'Dienstleister',
     desc: 'Verbinde dich mit Event-Planern',
-    gradient: 'from-orange-700/30 to-amber-800/30',
+    gradient: 'from-orange-600/40 to-amber-700/40',
     border: 'border-orange-500/50',
+    borderColor: 'border-l-orange-500',
     hoverBorder: 'hover:border-orange-400',
-    hoverShadow: 'hover:shadow-lg hover:shadow-orange-500/30',
+    hoverShadow: 'hover:shadow-xl hover:shadow-orange-500/40',
     selectedBorder: 'border-orange-400',
     selectedBg: 'bg-orange-500/20',
   },
@@ -55,10 +58,11 @@ const roles = [
     emoji: '🎉',
     title: 'Event-Veranstalter',
     desc: 'Plane perfekte Events mit den richtigen Leuten',
-    gradient: 'from-teal-600/30 to-cyan-700/30',
+    gradient: 'from-teal-600/40 to-cyan-700/40',
     border: 'border-teal-500/50',
+    borderColor: 'border-l-teal-500',
     hoverBorder: 'hover:border-teal-400',
-    hoverShadow: 'hover:shadow-lg hover:shadow-teal-500/30',
+    hoverShadow: 'hover:shadow-xl hover:shadow-teal-500/40',
     selectedBorder: 'border-teal-400',
     selectedBg: 'bg-teal-500/20',
   },
@@ -67,10 +71,11 @@ const roles = [
     emoji: '🏢',
     title: 'Location-Inhaber',
     desc: 'Vermiete deine Location an Veranstalter',
-    gradient: 'from-amber-700/30 to-orange-800/30',
+    gradient: 'from-amber-600/40 to-orange-700/40',
     border: 'border-amber-500/50',
+    borderColor: 'border-l-amber-500',
     hoverBorder: 'hover:border-amber-400',
-    hoverShadow: 'hover:shadow-lg hover:shadow-amber-500/30',
+    hoverShadow: 'hover:shadow-xl hover:shadow-amber-500/40',
     selectedBorder: 'border-amber-400',
     selectedBg: 'bg-amber-500/20',
   },
@@ -155,7 +160,7 @@ export function RegisterForm({ onSwitchToLogin }: { onSwitchToLogin: () => void 
             hidden: {},
             show: {
               transition: {
-                staggerChildren: 0.1,
+                staggerChildren: 0.15,
               },
             },
           }}
@@ -168,15 +173,15 @@ export function RegisterForm({ onSwitchToLogin }: { onSwitchToLogin: () => void 
               type="button"
               onClick={() => handleRoleSelect(role.id)}
               variants={{
-                hidden: { opacity: 0, y: 20 },
+                hidden: { opacity: 0, y: 30 },
                 show: { opacity: 1, y: 0 },
               }}
-              whileHover={{ scale: 1.02 }}
+              whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               className={`
                 relative flex items-start gap-4 p-5 rounded-xl
                 bg-gradient-to-br ${role.gradient}
-                border-2 ${role.border} ${role.hoverBorder}
+                border-2 border-l-4 ${role.border} ${role.borderColor} ${role.hoverBorder}
                 ${role.hoverShadow}
                 transition-all duration-300
                 text-left
@@ -267,7 +272,7 @@ export function RegisterForm({ onSwitchToLogin }: { onSwitchToLogin: () => void 
   return (
     <motion.form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-6"
+      className="space-y-6 p-6 -m-6 rounded-xl bg-gradient-to-br from-[#1a1a2e] via-[#16213e] to-[#0f3460]"
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.2 }}
@@ -281,12 +286,12 @@ export function RegisterForm({ onSwitchToLogin }: { onSwitchToLogin: () => void 
         >
           ← Zurück zur Auswahl
         </button>
-        <div className={`inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-gradient-to-br ${selectedRoleData?.gradient} border-2 ${selectedRoleData?.selectedBorder}`}>
-          <span className="text-2xl">{selectedRoleData?.emoji}</span>
+        <div className={`inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-gradient-to-br ${selectedRoleData?.gradient} border-2 border-l-4 ${selectedRoleData?.selectedBorder} ${selectedRoleData?.borderColor} shadow-lg ${selectedRoleData?.hoverShadow?.replace('hover:', '')}`}>
+          <span className="text-3xl">{selectedRoleData?.emoji}</span>
           <div className="text-left">
-            <h3 className="text-white font-bold text-sm">{selectedRoleData?.title}</h3>
+            <h3 className="text-white font-bold text-base">{selectedRoleData?.title}</h3>
           </div>
-          <Check className="w-5 h-5 text-white" />
+          <Check className="w-6 h-6 text-white" />
         </div>
       </div>
 

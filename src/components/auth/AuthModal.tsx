@@ -7,8 +7,8 @@ export function AuthModal() {
   const { isOpen, mode, closeModal, switchMode } = useAuthModal()
 
   return (
-    <Dialog open={isOpen} onOpenChange={closeModal}>
-      <DialogContent className="sm:max-w-[600px] bg-[#1a1a2e] border-none shadow-2xl backdrop-blur-sm">
+    <Dialog open={isOpen} onOpenChange={(open) => { if (!open) closeModal() }}>
+      <DialogContent className="sm:max-w-[650px] bg-[#1a1a2e] border-none rounded-2xl shadow-2xl shadow-purple-500/20 backdrop-blur-md">
         {/* Visually hidden but accessible titles */}
         <DialogTitle className="sr-only">
           {mode === 'login' ? 'Anmelden' : 'Registrieren'}

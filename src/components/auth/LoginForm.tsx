@@ -56,7 +56,7 @@ export function LoginForm({ onSwitchToRegister }: { onSwitchToRegister: () => vo
   return (
     <motion.form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-6"
+      className="space-y-6 p-6 -m-6 rounded-xl bg-gradient-to-br from-[#1a1a2e] via-[#16213e] to-[#0f3460]"
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.2 }}
