@@ -34,9 +34,9 @@ export function LoginForm({ onSwitchToRegister }: { onSwitchToRegister: () => vo
       return
     }
 
-    // Success! Close modal and navigate to home
+    // Success! Close modal and navigate to dashboard
     closeModal()
-    navigate('/')
+    navigate('/dashboard')
   }
 
   const handleGoogleSignIn = async () => {

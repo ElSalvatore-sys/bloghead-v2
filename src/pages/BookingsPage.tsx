@@ -1,12 +1,12 @@
-import { useEffect } from 'react'
-import { CalendarCheck, Inbox, Send } from 'lucide-react'
+import { useEffect, useMemo } from 'react'
+import { Clock, CheckCircle2, CheckCheck, XCircle } from 'lucide-react'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { TabNavigation, type TabConfig } from '@/components/ui/TabNavigation'
 import { BookingCard } from '@/components/booking'
-import { useAuth } from '@/context/AuthContext'
 import { useUserBookings, useProviderBookings } from '@/hooks/queries'
+import { useTabNavigation } from '@/hooks/useTabNavigation'
 
 function BookingSkeletonList() {
   return (
@@ -26,15 +26,16 @@ function BookingSkeletonList() {
 }
 
 export function BookingsPage() {
-  const { profile } = useAuth()
   const {
-    data: sentBookings,
+    data: sentBookings = [],
     isLoading: sentLoading,
   } = useUserBookings()
   const {
-    data: receivedBookings,
+    data: receivedBookings = [],
     isLoading: receivedLoading,
   } = useProviderBookings()
+
+  const { activeTab } = useTabNavigation('pending')
 
   useEffect(() => {
     document.title = 'Bookings | Bloghead'
@@ -43,10 +44,48 @@ export function BookingsPage() {
     }
   }, [])
 
-  const isProvider = profile?.role === 'ARTIST' || profile?.role === 'VENUE'
-  const hasSent = (sentBookings?.length ?? 0) > 0
-  const hasReceived = (receivedBookings?.length ?? 0) > 0
-  const showTabs = isProvider && (hasSent || hasReceived)
+  // Combine sent and received bookings
+  const allBookings = useMemo(() => {
+    return [...sentBookings, ...receivedBookings]
+  }, [sentBookings, receivedBookings])
+
+  // Filter bookings by status
+  const filteredBookings = useMemo(() => {
+    const statusMap: Record<string, string[]> = {
+      pending: ['PENDING'],
+      confirmed: ['ACCEPTED'],
+      completed: ['COMPLETED'],
+      cancelled: ['CANCELLED', 'DECLINED'],
+    }
+
+    const statuses = statusMap[activeTab] || []
+    return allBookings.filter((booking) => statuses.includes(booking.status))
+  }, [allBookings, activeTab])
+
+  // Count bookings by status for badge display
+  const counts = useMemo(() => {
+    return {
+      pending: allBookings.filter((b) => b.status === 'PENDING').length,
+      confirmed: allBookings.filter((b) => b.status === 'ACCEPTED').length,
+      completed: allBookings.filter((b) => b.status === 'COMPLETED').length,
+      cancelled: allBookings.filter((b) => ['CANCELLED', 'DECLINED'].includes(b.status)).length,
+    }
+  }, [allBookings])
+
+  const tabs: TabConfig[] = [
+    { id: 'pending', label: 'Pending', icon: Clock, count: counts.pending },
+    { id: 'confirmed', label: 'Confirmed', icon: CheckCircle2, count: counts.confirmed },
+    { id: 'completed', label: 'Completed', icon: CheckCheck, count: counts.completed },
+    { id: 'cancelled', label: 'Cancelled', icon: XCircle, count: counts.cancelled },
+  ]
+
+  const isLoading = sentLoading || receivedLoading
+
+  // Determine view type based on booking direction
+  const getViewType = (booking: typeof allBookings[0]) => {
+    // If booking is in receivedBookings, user is the provider
+    return receivedBookings.some((b) => b.id === booking.id) ? 'provider' : 'fan'
+  }
 
   return (
     <div className="space-y-6" data-testid="bookings-page">
@@ -55,95 +94,47 @@ export function BookingsPage() {
         description="Manage your booking requests"
       />
 
-      {showTabs ? (
-        <Tabs defaultValue={hasReceived ? 'received' : 'sent'}>
-          <TabsList>
-            <TabsTrigger value="received">
-              Incoming Requests
-              {hasReceived && (
-                <span className="ml-1.5 text-xs text-muted-foreground">
-                  ({receivedBookings!.length})
-                </span>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="sent">
-              My Requests
-              {hasSent && (
-                <span className="ml-1.5 text-xs text-muted-foreground">
-                  ({sentBookings!.length})
-                </span>
-              )}
-            </TabsTrigger>
-          </TabsList>
+      <div className="flex gap-6">
+        {/* Sidebar Navigation (desktop) / Horizontal tabs (mobile) */}
+        <div className="hidden lg:block lg:w-64 flex-shrink-0">
+          <TabNavigation tabs={tabs} defaultTab="pending" variant="sidebar" />
+        </div>
 
-          <TabsContent value="received">
-            {receivedLoading ? (
-              <BookingSkeletonList />
-            ) : !hasReceived ? (
-              <EmptyState
-                icon={Inbox}
-                title="No incoming requests"
-                description="When someone sends you a booking request, it will appear here."
-              />
-            ) : (
-              <div className="space-y-4">
-                {receivedBookings!.map((booking) => (
-                  <BookingCard
-                    key={booking.id}
-                    booking={booking}
-                    viewType="provider"
-                  />
-                ))}
-              </div>
-            )}
-          </TabsContent>
+        <div className="lg:hidden w-full">
+          <TabNavigation tabs={tabs} defaultTab="pending" variant="horizontal" />
+        </div>
 
-          <TabsContent value="sent">
-            {sentLoading ? (
-              <BookingSkeletonList />
-            ) : !hasSent ? (
-              <EmptyState
-                icon={Send}
-                title="No booking requests sent"
-                description="Visit an artist or venue page to send a booking request."
-              />
-            ) : (
-              <div className="space-y-4">
-                {sentBookings!.map((booking) => (
-                  <BookingCard
-                    key={booking.id}
-                    booking={booking}
-                    viewType="fan"
-                  />
-                ))}
-              </div>
-            )}
-          </TabsContent>
-        </Tabs>
-      ) : (
-        <>
-          {sentLoading ? (
+        {/* Content Area */}
+        <div className="flex-1 min-w-0">
+          {isLoading ? (
             <BookingSkeletonList />
-          ) : !hasSent ? (
+          ) : filteredBookings.length === 0 ? (
             <EmptyState
-              icon={CalendarCheck}
-              title="No bookings yet"
-              description="Visit an artist or venue page to send your first booking request."
+              icon={tabs.find((t) => t.id === activeTab)?.icon || Clock}
+              title={`No ${activeTab} bookings`}
+              description={
+                activeTab === 'pending'
+                  ? 'When you send or receive booking requests, they will appear here.'
+                  : activeTab === 'confirmed'
+                  ? 'Accepted booking requests will appear here.'
+                  : activeTab === 'completed'
+                  ? 'Completed bookings will appear here.'
+                  : 'Cancelled or declined bookings will appear here.'
+              }
             />
           ) : (
-            <div className="space-y-4">
-              <h2 className="text-lg font-semibold">My Booking Requests</h2>
-              {sentBookings!.map((booking) => (
+            <div className="space-y-4" role="tabpanel" id={`${activeTab}-panel`}>
+              {filteredBookings.map((booking) => (
                 <BookingCard
                   key={booking.id}
                   booking={booking}
-                  viewType="fan"
+                  viewType={getViewType(booking)}
                 />
               ))}
             </div>
           )}
-        </>
-      )}
+        </div>
+      </div>
     </div>
   )
 }
