@@ -12,10 +12,21 @@ import { useNavigate } from 'react-router-dom'
 import type { Database } from '@/types/database'
 
 type ProfileRole = Database['public']['Enums']['profile_role']
+type UiRole = 'fan' | 'artist' | 'service_provider' | 'event_organizer' | 'venue_owner'
 
-const roles = [
+// Maps the user-facing role selector to the DB enum value.
+// 'fan', 'service_provider', 'event_organizer' have no dedicated enum variant yet — they map to USER.
+const UI_ROLE_TO_DB: Record<UiRole, ProfileRole> = {
+  fan: 'USER',
+  artist: 'ARTIST',
+  service_provider: 'USER',
+  event_organizer: 'USER',
+  venue_owner: 'VENUE',
+}
+
+const roles: { id: UiRole; emoji: string; title: string; desc: string; gradient: string; border: string; borderColor: string; hoverBorder: string; hoverShadow: string; selectedBorder: string; selectedBg: string }[] = [
   {
-    id: 'fan' as ProfileRole,
+    id: 'fan',
     emoji: '🎵',
     title: 'Fan / Community',
     desc: 'Entdecke Künstler & unvergessliche Events',
@@ -28,7 +39,7 @@ const roles = [
     selectedBg: 'bg-blue-500/20',
   },
   {
-    id: 'artist' as ProfileRole,
+    id: 'artist',
     emoji: '🎤',
     title: 'Künstler',
     desc: 'Zeig dein Talent und werde gebucht',
@@ -41,7 +52,7 @@ const roles = [
     selectedBg: 'bg-purple-500/20',
   },
   {
-    id: 'service_provider' as ProfileRole,
+    id: 'service_provider',
     emoji: '🛠️',
     title: 'Dienstleister',
     desc: 'Verbinde dich mit Event-Planern',
@@ -54,7 +65,7 @@ const roles = [
     selectedBg: 'bg-orange-500/20',
   },
   {
-    id: 'event_organizer' as ProfileRole,
+    id: 'event_organizer',
     emoji: '🎉',
     title: 'Event-Veranstalter',
     desc: 'Plane perfekte Events mit den richtigen Leuten',
@@ -67,7 +78,7 @@ const roles = [
     selectedBg: 'bg-teal-500/20',
   },
   {
-    id: 'venue_owner' as ProfileRole,
+    id: 'venue_owner',
     emoji: '🏢',
     title: 'Location-Inhaber',
     desc: 'Vermiete deine Location an Veranstalter',
@@ -88,7 +99,7 @@ export function RegisterForm({ onSwitchToLogin }: { onSwitchToLogin: () => void 
   const [error, setError] = useState<string | null>(null)
   const [isGoogleLoading, setIsGoogleLoading] = useState(false)
   const [step, setStep] = useState<'role' | 'details'>('role')
-  const [selectedRole, setSelectedRole] = useState<ProfileRole | null>(null)
+  const [selectedRole, setSelectedRole] = useState<UiRole | null>(null)
 
   const {
     register,
@@ -99,9 +110,9 @@ export function RegisterForm({ onSwitchToLogin }: { onSwitchToLogin: () => void 
     resolver: zodResolver(signupSchema),
   })
 
-  const handleRoleSelect = (roleId: ProfileRole) => {
+  const handleRoleSelect = (roleId: UiRole) => {
     setSelectedRole(roleId)
-    setValue('role', roleId)
+    setValue('role', UI_ROLE_TO_DB[roleId])
     setStep('details')
   }
 

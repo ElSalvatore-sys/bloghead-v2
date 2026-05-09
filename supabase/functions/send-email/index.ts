@@ -1,10 +1,13 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
+const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!
 const FROM_EMAIL = 'bloghead <noreply@blogyydev.xyz>'
 
 const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Origin': Deno.env.get('APP_ORIGIN') ?? 'https://bloghead.app',
   'Access-Control-Allow-Headers':
     'authorization, x-client-info, apikey, content-type',
 }
@@ -18,7 +21,6 @@ function isRateLimited(ip: string): boolean {
   const now = Date.now()
   const timestamps = requestLog.get(ip) ?? []
 
-  // Remove stale entries outside the window
   const recent = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS)
 
   if (recent.length >= RATE_LIMIT_MAX) {
@@ -29,7 +31,6 @@ function isRateLimited(ip: string): boolean {
   recent.push(now)
   requestLog.set(ip, recent)
 
-  // Periodic cleanup: remove IPs with no recent requests
   if (requestLog.size > 1000) {
     for (const [key, vals] of requestLog) {
       if (vals.every((t) => now - t >= RATE_LIMIT_WINDOW_MS)) {
@@ -42,12 +43,34 @@ function isRateLimited(ip: string): boolean {
 }
 
 serve(async (req) => {
-  // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
   }
 
-  // Rate limit by IP
+  // Require a valid user JWT — anonymous callers are rejected
+  const authHeader = req.headers.get('authorization')
+  if (!authHeader?.startsWith('Bearer ')) {
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 401,
+    })
+  }
+
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    global: { headers: { Authorization: authHeader } },
+  })
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser()
+
+  if (authError || !user) {
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: 401,
+    })
+  }
+
   const ip =
     req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
     req.headers.get('cf-connecting-ip') ??
