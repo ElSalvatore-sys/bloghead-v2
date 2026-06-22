@@ -95,3 +95,24 @@ vi.mock('module', () => ({ thing: mocks.myFn }))
 | `e2e/` | Playwright E2E tests |
 | `scripts/` | Seed scripts (seed-test-users.ts, seed-demo-data.ts) |
 | `supabase/migrations/` | Database migrations |
+
+---
+
+## Build Tracker logging (shared dashboard)
+
+This project is tracked on the ThePuffer Build Tracker (Vercel, shared with my partner).
+After completing any BIG step — a feature wired end-to-end, a phase finished, or hitting a
+blocker — log it before moving on:
+
+```
+node ~/Developer/puffer-tracker/log-step.mjs --project bloghead \
+  --title "<short, under 8 words>" --detail "<what actually changed>" \
+  --mins <minutes spent this step> --status <done|prog|block> [--progress <0-100>] --push
+```
+
+Rules:
+- One entry per big step. Don't log tiny edits or WIP saves.
+- Use status=block when waiting on an external dependency; name the blocker in --detail.
+- Estimate --mins from the session time.
+- Add --progress (0-100) when overall completeness changes; omit it to carry the last value forward.
+- Always include --push so the dashboard redeploys (~15s).
